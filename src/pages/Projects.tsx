@@ -34,7 +34,7 @@ const techStack: TechStack[] = [
     skills: ['Docker', 'Kubernetes', 'CI/CD', 'Jenkins', 'Linux', 'Nginx', 'Ansible', 'Groovy']
   },
   {
-    category: 'Инструменты',
+    category: 'Tools',
     skills: ['Git', 'VS Code', 'Postman', 'Figma', 'GitHub Desktop']
   }
 ];
