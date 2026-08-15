@@ -20,7 +20,7 @@ const translations = {
     },
     home: {
       greeting: 'Привет! Я, Ткаченко Кирилл',
-      position: 'Frontend Developer & DevOps Engineer',
+      position: 'Студент Национального колледжа Ирландии',
       description: 'Занимаюсь созданием удобных, современных и красивых интерфейсов, а также изучаю процессы развертывания и автоматизации. Уже имею небольшой опыт в разработке и стремлюсь постоянно прокачивать свои навыки.',
       viewWork: 'Мои работы',
       contact: 'Контакты'
@@ -106,7 +106,7 @@ const translations = {
     },
     home: {
       greeting: 'Hello! I\'m Kirill Tkachenko',
-      position: 'Frontend Developer & DevOps Engineer',
+      position: 'Student at the National College of Ireland',
       description: 'I create convenient, modern and beautiful interfaces, and also study deployment and automation processes. I already have some experience in development and strive to constantly improve my skills.',
       viewWork: 'View My Work',
       contact: 'Contact'

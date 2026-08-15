@@ -2,7 +2,7 @@
 
 A personal CV / portfolio website for Kirill Tkachenko, Frontend Developer & DevOps Engineer.
 
-🔗 **Live site:** https://<your-github-username>.github.io/Tkachenko_CV/
+🔗 **Live site:** https://Kirill-Tkachenko242.github.io/Tkachenko_CV/
 
 ## Features
 
