@@ -28,7 +28,7 @@ export function Contact() {
               </a>
 
               <a
-                href="mailto:kirilltkacenko37@gmail.com"
+                href="mailto:tkachenkokirl26@gmail.com"
                 className="flex items-center space-x-4 p-4 bg-secondary rounded-lg hover:bg-secondary/80 transition-colors"
               >
                 <div className="bg-background p-3 rounded-full">
@@ -36,7 +36,7 @@ export function Contact() {
                 </div>
                 <div>
                   <p className="font-medium">{t('contact.email')}</p>
-                  <p className="text-foreground/70">kirilltkacenko37@gmail.com</p>
+                  <p className="text-foreground/70">tkachenkokirl26@gmail.com</p>
                 </div>
               </a>
 
@@ -128,7 +128,7 @@ export function Contact() {
             </a>
 
             <a
-              href="https://www.linkedin.com/in/kirill-tkachenko-428bb4363"
+              href="https://www.linkedin.com/in/kirill-tkachenko-8a6517423"
               target="_blank"
               rel="noopener noreferrer"
               className="flex items-center space-x-4 p-6 bg-secondary rounded-lg hover:bg-secondary/80 transition-colors"

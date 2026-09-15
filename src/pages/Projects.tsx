@@ -21,21 +21,34 @@ const projects: Project[] = [
   { id: '2', technologies: ['React', 'TypeScript', 'Tailwind'] },
   { id: '3', technologies: ['React', 'Vite', 'Tailwind', 'Lucide Icons'] },
   { id: '4', technologies: ['Telegram WebApp', 'React', 'TypeScript', 'Node.js'] },
-  { id: '5', technologies: ['React', 'TypeScript', 'Ant Design'] }
+  { id: '5', technologies: ['React', 'TypeScript', 'Ant Design', 'Telegram API'] },
+  { id: '6', technologies: ['Python', 'Telebot', 'AI tools'] }
 ];
 
 const techStack: TechStack[] = [
   {
-    category: 'Frontend',
-    skills: ['React', 'TypeScript', 'Tailwind CSS', 'HTML', 'CSS', 'JavaScript', 'Vite', 'Ant Design']
+    category: 'Languages',
+    skills: ['Python', 'Java', 'C++', 'JavaScript', 'TypeScript', 'Bash', 'PowerShell']
   },
   {
-    category: 'DevOps',
-    skills: ['Docker', 'Kubernetes', 'CI/CD', 'Jenkins', 'Linux', 'Nginx', 'Ansible', 'Groovy']
+    category: 'Frontend',
+    skills: ['React', 'Tailwind CSS', 'HTML', 'CSS', 'Vite', 'Ant Design', 'React Router DOM']
+  },
+  {
+    category: 'DevOps & CI/CD',
+    skills: ['Jenkins', 'Ansible', 'Groovy', 'Git', 'CI/CD Pipelines', 'Linux', 'Windows Server']
+  },
+  {
+    category: 'Databases',
+    skills: ['MongoDB', 'PostgreSQL']
+  },
+  {
+    category: 'Networking',
+    skills: ['Cisco Routing & Switching', 'TCP/IP', 'VLAN', 'OSPF', 'Subnetting']
   },
   {
     category: 'Tools',
-    skills: ['Git', 'VS Code', 'Postman', 'Figma', 'GitHub Desktop']
+    skills: ['GitHub', 'Figma', 'VS Code', 'Postman', 'Microsoft Office']
   }
 ];
 
@@ -50,7 +63,7 @@ export function Projects() {
           <Code2 className="mr-2" />
           {t('projects.techStack')}
         </h2>
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {techStack.map((category) => (
             <div key={category.category} className="bg-secondary rounded-lg p-6">
               <h3 className="text-xl font-semibold mb-4">{category.category}</h3>

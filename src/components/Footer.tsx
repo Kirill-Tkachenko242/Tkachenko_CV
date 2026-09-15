@@ -17,7 +17,7 @@ export function Footer() {
               <Github className="h-5 w-5" />
             </a>
             <a
-              href="https://www.linkedin.com/in/kirill-tkachenko-428bb4363"
+              href="https://www.linkedin.com/in/kirill-tkachenko-8a6517423"
               target="_blank"
               rel="noopener noreferrer"
               className="hover:text-primary"
@@ -35,7 +35,7 @@ export function Footer() {
               <MessageSquare className="h-5 w-5" />
             </a>
             <a
-              href="mailto:kirilltkacenko37@gmail.com"
+              href="mailto:tkachenkokirl26@gmail.com"
               className="hover:text-primary"
               aria-label="Email"
             >
