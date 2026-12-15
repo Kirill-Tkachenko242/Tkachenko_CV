@@ -1,23 +1,40 @@
-import { BrowserRouter, Route, Routes } from 'react-router-dom';
+import { AnimatePresence, motion } from 'framer-motion';
+import { BrowserRouter, Navigate, Route, Routes, useLocation } from 'react-router-dom';
 import { Navbar } from './components/Navbar';
-import { ArchitecturePage } from './pages/ArchitecturePage';
 import { HomePage } from './pages/HomePage';
 import { MatcherPage } from './pages/MatcherPage';
-import { TerminalPage } from './pages/TerminalPage';
+
+function AnimatedRoutes() {
+  const location = useLocation();
+
+  return (
+    <AnimatePresence mode="wait">
+      <motion.main
+        key={location.pathname}
+        initial={{ opacity: 0, y: 12 }}
+        animate={{ opacity: 1, y: 0 }}
+        exit={{ opacity: 0, y: -8 }}
+        transition={{ duration: 0.28, ease: 'easeOut' }}
+      >
+        <Routes location={location}>
+          <Route path="/" element={<HomePage />} />
+          <Route path="/ai-match" element={<MatcherPage />} />
+          <Route path="*" element={<Navigate to="/" replace />} />
+        </Routes>
+      </motion.main>
+    </AnimatePresence>
+  );
+}
 
 export default function App() {
   return (
     <BrowserRouter>
-      <div className="min-h-screen flex flex-col">
+      <div className="site-shell">
+        <div className="ambient ambient-one" aria-hidden="true" />
+        <div className="ambient ambient-two" aria-hidden="true" />
+        <div className="ambient ambient-three" aria-hidden="true" />
         <Navbar />
-        <main className="flex-1">
-          <Routes>
-            <Route path="/" element={<HomePage />} />
-            <Route path="/architecture" element={<ArchitecturePage />} />
-            <Route path="/ai-matcher" element={<MatcherPage />} />
-            <Route path="/terminal" element={<TerminalPage />} />
-          </Routes>
-        </main>
+        <AnimatedRoutes />
       </div>
     </BrowserRouter>
   );
