@@ -15,6 +15,17 @@ services:
     depends_on:
       backend:
         condition: service_healthy
+      frontend:
+        condition: service_healthy
+    networks:
+      - edge-net
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: cv-frontend
+    restart: unless-stopped
     networks:
       - edge-net
 

@@ -1,5 +1,6 @@
 import { Router, Request, Response } from 'express';
 import Anthropic from '@anthropic-ai/sdk';
+import mongoose from 'mongoose';
 import { z } from 'zod';
 import { KIRILL_PROFILE } from '../data/profile.js';
 import { MatchLog } from '../models/MatchLog.js';
@@ -26,15 +27,24 @@ const MatchResultSchema = z.object({
 });
 
 function escapeXmlTags(value: string): string {
-  return value
-    .replace(/<\/?job_description>/gi, '[tag removed]')
-    .replace(/<\/?user_query>/gi, '[tag removed]');
+  return value.replace(/<\/?\s*(job_description|user_query)\b[^>]*>/gi, '[tag removed]');
+}
+
+function extractJsonObject(raw: string): string {
+  const cleaned = raw.replace(/```(?:json)?/gi, '').trim();
+  const start = cleaned.indexOf('{');
+  const end = cleaned.lastIndexOf('}');
+  if (start !== -1 && end !== -1 && end > start) {
+    return cleaned.slice(start, end + 1);
+  }
+  return cleaned;
 }
 
 router.get('/health', (_req: Request, res: Response) => {
   res.status(200).json({
     status: 'ok',
     service: 'tkachenko-cv-api',
+    db: mongoose.connection.readyState === 1 ? 'connected' : 'disconnected',
     timestamp: new Date().toISOString(),
     uptime: Math.floor(process.uptime()),
   });
@@ -75,7 +85,7 @@ Respond ONLY with valid JSON matching this exact schema:
     });
 
     const rawText = message.content[0]?.type === 'text' ? message.content[0].text : '';
-    const cleanJson = rawText.replace(/```json|```/g, '').trim();
+    const cleanJson = extractJsonObject(rawText);
     const parsedResult = MatchResultSchema.safeParse(JSON.parse(cleanJson));
     if (!parsedResult.success) {
       throw new Error('Claude returned an invalid match result');

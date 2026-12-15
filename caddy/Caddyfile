@@ -12,6 +12,6 @@
 	}
 
 	handle {
-		respond "Caddy Reverse Proxy & Backend API are online! Frontend container coming next." 200
+		reverse_proxy frontend:8080
 	}
 }
