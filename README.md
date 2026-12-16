@@ -1,96 +1,65 @@
 # Tkachenko CV
 
-A personal CV / portfolio website for Kirill Tkachenko, Frontend Developer & DevOps Engineer.
+A containerized portfolio and CV for Kirill Tkachenko, with a React frontend, a Node.js/TypeScript API, MongoDB match summaries, and Caddy as the reverse proxy.
 
-🔗 **Live site:** https://Kirill-Tkachenko242.github.io/Tkachenko_CV/
+## Project layout
 
-## Features
-
-- **Multi-page layout** - Home, Projects, Experience, and Contact pages with client-side routing
-- **Bilingual (RU/EN)** - language toggle with a lightweight translation dictionary
-- **Light / dark theme** - toggle with preference persisted to `localStorage`
-- **Responsive design** - built with Tailwind CSS
-- **Auto-deploy** - GitHub Actions workflow builds and publishes to GitHub Pages on every push to `main`
-
-## Tech Stack
-
-- [React 18](https://react.dev/) + [TypeScript](https://www.typescriptlang.org/)
-- [Vite](https://vitejs.dev/) - build tool and dev server
-- [React Router](https://reactrouter.com/) - client-side routing
-- [Tailwind CSS](https://tailwindcss.com/) - styling
-- [Lucide React](https://lucide.dev/) - icons
-- ESLint - linting
-
-## Project Structure
-
-```
-src/
-├── components/       # Layout, Navigation, Footer, Theme/Language toggles
-├── context/          # ThemeContext, LanguageContext (React Context providers)
-├── lib/              # Utility functions
-├── pages/            # Home, Projects, Experience, Contact
-├── types/            # Shared TypeScript types
-├── App.tsx           # Route definitions
-└── main.tsx          # App entry point
+```text
+backend/      Express API, Claude integration, and MongoDB model
+frontend/     React + TypeScript CV and AI job matcher
+caddy/        Reverse proxy configuration
+docker-compose.yml
+.env.example
+README.md
 ```
 
-## Getting Started
+## Run locally with Docker Compose
 
-### Prerequisites
+Requirements: Docker Desktop (or Docker Engine with Compose) and an Anthropic API key.
 
-- Node.js 18+
-- npm
+In PowerShell:
 
-### Installation
-
-```bash
-npm install
+```powershell
+Copy-Item .env.example .env
 ```
 
-### Development
+Edit `.env` and set `ANTHROPIC_API_KEY` to your own key. Do not commit `.env`.
 
-```bash
-npm run dev
+```powershell
+docker compose up --build -d
+docker compose ps
 ```
 
-Starts the Vite dev server with hot module reloading.
+Open [https://localhost](https://localhost). Caddy uses a local certificate for localhost, which browsers may ask you to trust.
 
-### Build
+Useful endpoints:
 
-```bash
+- `/api/health` — API and database health
+- `/ai-match` — AI job description fit analysis
+- `/api/match` — match API (POST JSON `{ "jobDescription": "..." }`)
+
+Stop the containers with `docker compose down`. Persistent MongoDB and Caddy data are stored in named Docker volumes.
+
+## Build services independently
+
+```powershell
+cd backend
+npm ci
+npm run build
+
+cd ..\frontend
+npm ci
 npm run build
 ```
 
-Builds the production bundle to `dist/`.
+The frontend development server proxies `/api` to `http://localhost:4000`; start the backend separately when developing outside Docker.
 
-### Preview production build
+## Runtime configuration
 
-```bash
-npm run preview
-```
+`.env.example` documents:
 
-### Lint
+- `ANTHROPIC_API_KEY` — server-side Claude API key
+- `DOMAIN_NAME` — Caddy site address (`localhost` by default)
+- `ALLOWED_ORIGIN` — allowed browser origin
 
-```bash
-npm run lint
-```
-
-## Deployment
-
-The site auto-deploys to **GitHub Pages** via `.github/workflows/deploy.yml` on every push to `main`:
-
-1. Installs dependencies and runs `npm run build`
-2. Copies `dist/index.html` to `dist/404.html` (SPA fallback for client-side routing)
-3. Publishes `dist/` to the `gh-pages` branch
-
-The Vite `base` path is set in `vite.config.ts` to `/Tkachenko_CV/` - update this if the repository name changes.
-
-## Customization
-
-- **Personal info / text:** edit the translation strings in `src/context/LanguageContext.tsx`
-- **Theme colors:** `tailwind.config.js`
-- **Projects & experience content:** `src/pages/Projects.tsx` and `src/pages/Experience.tsx`
-
-## License
-
-Personal project - all rights reserved.
+MongoDB is attached only to the internal Docker network and is not published to the host. Its WiredTiger cache is capped at 0.25 GB for small servers.

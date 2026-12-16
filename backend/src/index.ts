@@ -13,7 +13,7 @@ app.set('trust proxy', 1);
 
 app.use(helmet());
 app.use(cors({
-  origin: process.env.ALLOWED_ORIGIN || '*',
+  origin: process.env.ALLOWED_ORIGIN || 'https://localhost',
   methods: ['GET', 'POST'],
 }));
 app.use(express.json({ limit: '16kb' }));

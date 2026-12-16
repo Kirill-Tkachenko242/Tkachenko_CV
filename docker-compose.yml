@@ -51,6 +51,7 @@ services:
     image: mongo:7
     container_name: cv-mongo
     restart: unless-stopped
+    command: ["mongod", "--wiredTigerCacheSizeGB", "0.25"]
     volumes:
       - mongo_data:/data/db
     healthcheck:

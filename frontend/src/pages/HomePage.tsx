@@ -3,22 +3,23 @@ import { motion } from 'framer-motion';
 import { Link } from 'react-router-dom';
 import {
   ArrowDown, ArrowRight, ArrowUpRight, Award, Check, Cloud, Code2, Copy, GraduationCap, Layers3,
-  MapPin, Network, Server, ShieldCheck, Sparkles, TerminalSquare, Workflow,
+  Mail, MapPin, Network, Phone, Radio, Server, ShieldCheck, Sparkles, TerminalSquare, Workflow,
 } from 'lucide-react';
 
 const githubUrl = 'https://github.com/Kirill-Tkachenko242';
-const linkedinUrl = 'https://www.linkedin.com/in/kirill-tkachenko-8a6517423';
+const linkedinUrl = 'https://www.linkedin.com/in/kirill-tkachenko-8a6517423/';
 const email = 'tkachenkokirl26@gmail.com';
+const phone = '+353 83 458 2403';
 
 const projects = [
   {
     number: '01',
     name: 'ResumeMatch',
     label: 'FLAGSHIP · AI & CLOUD',
-    description: 'An explainable resume-to-role matching platform. Claude extracts structured signals; a transparent MCDA scoring engine turns them into a useful, auditable result.',
+    description: 'An explainable resume-to-role matching engine. Claude extracts structured signals while transparent weighted MCDA scoring turns them into an auditable result.',
     icon: Sparkles,
     tone: 'violet',
-    tags: ['React', 'Node.js', 'PostgreSQL 16', 'Claude API', 'Docker Compose', 'AWS EC2'],
+    tags: ['React 19', 'Node.js', 'PostgreSQL 16', 'Claude API', 'Docker Compose', 'Caddy', 'AWS EC2', 'GitHub Actions'],
     metric: '25% → 85%',
     metricLabel: 'recruiter benchmark alignment',
     detail: 'MAE improved from 20.2 to 5.1',
@@ -26,37 +27,51 @@ const projects = [
   },
   {
     number: '02',
-    name: 'Cloud-Native Interactive CV',
-    label: 'INFRASTRUCTURE · THIS SITE',
-    description: 'A containerized portfolio with Caddy at the edge, a Node API, an isolated MongoDB data tier, and Claude-powered recruiter tools.',
-    icon: Network,
-    tone: 'cyan',
-    tags: ['Docker', 'Caddy', 'MongoDB', 'Cloudflare', 'TypeScript', 'Claude Haiku'],
-    metric: '2 networks',
-    metricLabel: 'edge-net + internal-net',
-    detail: 'Non-root services · healthchecks · TLS',
-    href: `${githubUrl}/Tkachenko_CV`,
+    name: 'HDCOMP Capstone Cloud Deployment',
+    label: 'CLOUD · 2026',
+    description: 'Provisioned the AWS networking and compute foundation for a full-stack capstone app, from VPC and subnets through host firewall rules and DNS routing.',
+    icon: Cloud,
+    tone: 'blue',
+    tags: ['AWS EC2', 'VPC', 'Subnets', 'Security Groups', 'Elastic IP', 'Linux', 'DNS'],
+    metric: 'Cloud-ready',
+    metricLabel: 'full-stack capstone deployment',
+    detail: 'Network, host and DNS configuration',
+    href: `${githubUrl}?tab=repositories`,
   },
   {
     number: '03',
-    name: 'Full-Stack Apps & Test Automation',
-    label: 'APPLICATION ENGINEERING',
-    description: 'Responsive React applications and backend integrations, with a focus on maintainable interfaces, automated workflows and reliable delivery.',
-    icon: Workflow,
-    tone: 'blue',
-    tags: ['React', 'TypeScript', 'Node.js', 'Express', 'Jest', 'CI/CD'],
-    metric: 'Build · Test · Ship',
-    metricLabel: 'from interface to automation',
-    detail: 'Unit, integration and security testing',
+    name: 'Cloud-Native Interactive CV',
+    label: 'INFRASTRUCTURE · THIS SITE',
+    description: 'A multi-container portfolio with Caddy ingress, a React experience, Node.js API, isolated MongoDB data tier, and Cloudflare edge protection.',
+    icon: Network,
+    tone: 'cyan',
+    tags: ['Caddy', 'React', 'Node.js', 'Docker Compose', 'MongoDB', 'Cloudflare', 'Claude Haiku 4.5'],
+    metric: 'Isolated data',
+    metricLabel: 'internal MongoDB network',
+    detail: 'Reverse proxy · healthchecks · TLS',
+    href: `${githubUrl}/Tkachenko_CV`,
+  },
+  {
+    number: '04',
+    name: 'TONWIF Telegram Bot',
+    label: 'COMMUNITY · 2024',
+    description: 'A Python Telegram community and onboarding bot that helped members get started and supported a community of more than 1,000 users.',
+    icon: Radio,
+    tone: 'violet',
+    tags: ['Python', 'Telebot', 'Telegram API', 'Community', 'Onboarding'],
+    metric: '1,000+',
+    metricLabel: 'community members served',
+    detail: 'Onboarding and community interactions',
     href: `${githubUrl}?tab=repositories`,
   },
 ];
 
 const stack = [
-  { title: 'Cloud & Edge', icon: Cloud, color: 'violet', items: ['AWS EC2', 'Cloudflare', 'Caddy', 'DNS & TLS'] },
-  { title: 'Containers & CI/CD', icon: Layers3, color: 'cyan', items: ['Docker', 'Docker Compose', 'GitHub Actions', 'Linux'] },
-  { title: 'Backend & Data', icon: Server, color: 'blue', items: ['Node.js', 'Express', 'TypeScript', 'PostgreSQL', 'MongoDB'] },
-  { title: 'Frontend & AI', icon: Code2, color: 'pink', items: ['React', 'Vite', 'Tailwind CSS', 'Anthropic Claude API'] },
+  { title: 'Cloud & Edge', icon: Cloud, color: 'violet', items: ['AWS EC2', 'VPC', 'Subnets', 'Elastic IP', 'Security Groups', 'Cloudflare', 'Caddy'] },
+  { title: 'Containers & CI/CD', icon: Layers3, color: 'cyan', items: ['Docker', 'Docker Compose', 'Kubernetes Pods/Services', 'Helm (foundational)', 'Jenkins Master/Worker', 'Ansible', 'Groovy', 'GitHub Actions', 'IaC'] },
+  { title: 'OS & Networking', icon: Network, color: 'blue', items: ['Linux Administration', 'Windows Server', 'TCP/IP', 'Subnetting/CIDR', 'VLAN', 'OSPF', 'EIGRP', 'RIP', 'DNS', 'DHCP', 'NAT', 'Cisco Routers/Switches', 'Port Security'] },
+  { title: 'Languages & Data', icon: Server, color: 'pink', items: ['Python', 'Bash', 'PowerShell', 'Groovy', 'SQL', 'JavaScript', 'TypeScript', 'Java', 'PostgreSQL', 'MongoDB'] },
+  { title: 'Frontend & Observability', icon: Code2, color: 'cyan', items: ['React', 'Vite', 'Tailwind CSS', 'Prometheus concepts', 'Grafana concepts', 'Nagios concepts'] },
 ];
 
 const reveal = {
@@ -134,7 +149,7 @@ export function HomePage() {
         >
           <motion.div className="availability-pill" variants={reveal}>
             <span className="availability-dot" />
-            Open to work <span className="pill-divider">·</span> Dublin, Ireland
+            Open to work <span className="pill-divider">·</span> Dublin, Co Dublin
           </motion.div>
           <motion.p className="hero-kicker" variants={reveal}>DEVOPS · CLOUD · SOFTWARE ENGINEERING</motion.p>
           <motion.h1 variants={reveal}>Kirill<br /><span className="gradient-text">Tkachenko</span></motion.h1>
@@ -148,7 +163,7 @@ export function HomePage() {
             <a href={githubUrl} target="_blank" rel="noreferrer" className="button button-quiet">GitHub <ArrowUpRight size={15} /></a>
           </motion.div>
           <motion.div className="hero-meta" variants={reveal}>
-            <span><MapPin size={15} /> Dublin, Ireland</span>
+            <span><MapPin size={15} /> Dublin, Co Dublin, Ireland</span>
             <span><ShieldCheck size={15} /> Infrastructure-minded engineer</span>
           </motion.div>
         </motion.div>
@@ -183,7 +198,8 @@ export function HomePage() {
             <span className="card-icon icon-violet"><MapPin size={19} /></span>
             <span className="bento-label">BASED IN</span>
             <h3>Dublin, Ireland</h3>
-            <p>Building my next chapter in Ireland’s technology community.</p>
+            <p>Stamp 2 student visa · completing Level 8 Computing at NCI.</p>
+            <div className="focus-pills"><span>Stamp 1G</span><span>Full-time · Feb 2027</span></div>
             <span className="card-orb" />
           </motion.article>
           <motion.article className="bento-card bento-focus glass" variants={reveal} initial="hidden" whileInView="visible" viewport={{ once: true }} transition={{ delay: 0.08 }}>
@@ -210,7 +226,7 @@ export function HomePage() {
       </section>
 
       <section className="section-width section-block" id="projects">
-        <SectionHeading eyebrow="SELECTED WORK" title="Projects built to make an impact." copy="A few examples where cloud infrastructure, product thinking and practical engineering come together." />
+        <SectionHeading eyebrow="SELECTED WORK" title="Projects built to make an impact." copy="Four projects across explainable AI, cloud deployments, containerized infrastructure and community software." />
         <div className="projects-grid">
           {projects.map((project, index) => <ProjectCard key={project.number} project={project} index={index} />)}
         </div>
@@ -240,9 +256,9 @@ export function HomePage() {
               <h4>DevOps Engineer</h4>
               <p className="timeline-company">LUKOIL-Technologies</p>
               <ul>
-                <li>Built Jenkins pipelines and coordinated distributed build agents.</li>
-                <li>Automated repository change checks and dependent pipeline runs.</li>
-                <li>Integrated Ansible, Bash and Linux workflows into application delivery.</li>
+                <li>Designed Jenkins CI/CD with one Master and two Worker nodes for enterprise delivery.</li>
+                <li>Wrote Groovy automation to diff Git repositories and trigger downstream pipelines.</li>
+                <li>Used Ansible for server configuration and repeatable releases; automated Linux and Windows Server tasks with Bash and PowerShell.</li>
               </ul>
             </motion.article>
             <motion.article className="timeline-card glass" variants={reveal} initial="hidden" whileInView="visible" viewport={{ once: true }} transition={{ delay: 0.1 }}>
@@ -251,9 +267,9 @@ export function HomePage() {
               <h4>Frontend Developer</h4>
               <p className="timeline-company">LUKOIL-Technologies</p>
               <ul>
-                <li>Developed responsive React interfaces and reusable components.</li>
-                <li>Delivered user help flows and client-side routing with React Router.</li>
-                <li>Collaborated using GitHub and Agile practices.</li>
+                <li>Built modular, responsive web interfaces with React, TypeScript and Tailwind CSS.</li>
+                <li>Created step-by-step onboarding that reduced support requests.</li>
+                <li>Worked in Scrum/Kanban teams and participated in GitHub code reviews.</li>
               </ul>
             </motion.article>
           </div>
@@ -265,17 +281,17 @@ export function HomePage() {
               <span className="education-date">2026 — 2027</span>
               <h4>Higher Diploma in Science in Computing</h4>
               <p>National College of Ireland · Dublin</p>
-              <span className="education-detail">Software engineering · distributed systems · operating systems & networks</span>
+              <span className="education-detail">Level 8 · completing January 2027 · Stamp 2 now · full-time 12-month Stamp 1G Graduate Visa from February 2027</span>
             </motion.article>
             <motion.article className="education-card glass" variants={reveal} initial="hidden" whileInView="visible" viewport={{ once: true }} transition={{ delay: 0.1 }}>
               <span className="card-icon icon-blue"><GraduationCap size={19} /></span>
               <span className="education-date">2021 — 2025</span>
               <h4>Integrated Information Automated Systems</h4>
-              <p>Gubkin Russian State University of Oil and Gas</p>
+              <p>Gubkin University · Integrated Information Automated Systems</p>
               <span className="education-detail">Foundation in programming, information systems and software development</span>
             </motion.article>
             <motion.div className="credentials-card glass" variants={reveal} initial="hidden" whileInView="visible" viewport={{ once: true }} transition={{ delay: 0.18 }}>
-              <div><Award size={17} /><span>Generative AI Literacy</span><small>2026</small></div>
+              <div><Award size={17} /><span>AI and Ethics · NCI / Salesforce</span><small>Dec 2026 · AIE-2026-0053-4AAC</small></div>
               <div><Check size={17} /><span>IELTS</span><small>Band 6.5</small></div>
             </motion.div>
           </div>
@@ -291,13 +307,14 @@ export function HomePage() {
           <a className="button button-primary" href={`mailto:${email}`}>Get in touch <ArrowUpRight size={16} /></a>
           <button className="button button-secondary" type="button" onClick={copyEmail}>{copied ? <Check size={16} /> : <Copy size={16} />}{copied ? 'Email copied' : 'Copy email'}</button>
           <a className="button button-quiet" href={linkedinUrl} target="_blank" rel="noreferrer">LinkedIn <ArrowUpRight size={15} /></a>
+          <a className="button button-quiet" href={`tel:${phone.replace(/\s/g, '')}`}><Phone size={15} /> {phone}</a>
         </div>
       </motion.section>
 
       <footer className="site-footer section-width">
         <a href="#" className="footer-brand">KT<span>·</span></a>
         <p>Designed and built with intention in Dublin.</p>
-        <div><a href={githubUrl} target="_blank" rel="noreferrer">GitHub <ArrowUpRight size={13} /></a><a href={linkedinUrl} target="_blank" rel="noreferrer">LinkedIn <ArrowUpRight size={13} /></a><a href={`mailto:${email}`}>{email}</a></div>
+        <div><a href={githubUrl} target="_blank" rel="noreferrer">GitHub <ArrowUpRight size={13} /></a><a href={linkedinUrl} target="_blank" rel="noreferrer">LinkedIn <ArrowUpRight size={13} /></a><a href={`mailto:${email}`}><Mail size={12} /> {email}</a><a href={`tel:${phone.replace(/\s/g, '')}`}><Phone size={12} /> {phone}</a></div>
         <span className="footer-year">© {new Date().getFullYear()} Kirill Tkachenko</span>
       </footer>
     </div>

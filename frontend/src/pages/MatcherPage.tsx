@@ -113,7 +113,7 @@ export function MatcherPage() {
           <motion.section className="match-form-panel glass" initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.55, delay: 0.12 }}>
             <div className="panel-title-row">
               <div><span className="eyebrow">01 / ROLE DETAILS</span><h2>What are you hiring for?</h2></div>
-              <span className="secure-label"><Check size={13} /> Private by design</span>
+              <span className="secure-label"><Check size={13} /> 30-day log retention</span>
             </div>
 
             <div className="preset-list">
